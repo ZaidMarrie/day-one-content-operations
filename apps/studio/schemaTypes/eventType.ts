@@ -1,6 +1,6 @@
 import {CalendarIcon} from '@sanity/icons'
 import {defineType, defineField} from 'sanity'
-import {DoorsOpenInput} from './components/doorsOpenInput'
+import {DoorsOpenInput} from './components/DoorsOpenInput'
 
 export const eventType = defineType({
   name: 'event',
@@ -45,6 +45,20 @@ export const eventType = defineType({
         layout: 'radio',
       },
       group: 'details',
+      deprecated: {
+        reason: 'Use the "Event format" field instead.',
+      },
+      readOnly: true,
+      hidden: true,
+    }),
+    defineField({
+      name: 'format',
+      type: 'string',
+      options: {
+        list: ['in-person', 'virtual'],
+        layout: 'radio',
+      },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'date',
@@ -97,6 +111,12 @@ export const eventType = defineType({
       name: 'tickets',
       type: 'url',
       group: 'details',
+    }),
+    defineField({
+      name: 'firstPublished',
+      type: 'datetime',
+      description: 'Automatically set when first published',
+      readOnly: true,
     }),
   ],
   preview: {
